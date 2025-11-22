@@ -1071,12 +1071,27 @@ async function handleViewCard(interaction) {
         return await interaction.reply({ content: `Card "${cardName}" does not exist!`, ephemeral: true });
     }
 
+    // Count total circulation
+    let circulationCount = 0;
+    const players = dataManager.loadData('players.json');
+    
+    for (const pData of Object.values(players)) {
+        if (pData.inventory) {
+            for (const cData of Object.values(pData.inventory)) {
+                if (cData.baseName === baseName) {
+                    circulationCount++;
+                }
+            }
+        }
+    }
+
     const card = cards[baseName];
     const embed = new EmbedBuilder()
         .setTitle(baseName)
         .addFields(
             { name: 'Rarity', value: card.rarity, inline: true },
-            { name: 'Value', value: card.value.toString(), inline: true }
+            { name: 'Value', value: card.value.toString(), inline: true },
+            { name: 'In Game', value: circulationCount.toString(), inline: true }
         )
         .setImage(card.image)
         .setColor(getRarityColor(card.rarity));
