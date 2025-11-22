@@ -44,9 +44,9 @@ export const useGameStore = create<GameState>((set, get) => ({
   isFishing: false,
   fishEndTime: null,
 
-  addCash: (amount) => set((state) => ({ cash: state.cash + amount })),
+  addCash: (amount: number) => set((state) => ({ cash: state.cash + amount })),
   
-  removeCash: (amount) => {
+  removeCash: (amount: number) => {
     const { cash } = get();
     if (cash >= amount) {
       set({ cash: cash - amount });
@@ -55,10 +55,10 @@ export const useGameStore = create<GameState>((set, get) => ({
     return false;
   },
 
-  addCard: (card) => set((state) => ({ cards: [...state.cards, card] })),
+  addCard: (card: Card) => set((state) => ({ cards: [...state.cards, card] })),
 
-  evolveCard: (cardId) => set((state) => {
-    const cardIndex = state.cards.findIndex(c => c.id === cardId);
+  evolveCard: (cardId: string) => set((state) => {
+    const cardIndex = state.cards.findIndex((c) => c.id === cardId);
     if (cardIndex === -1) return state;
 
     const newCards = [...state.cards];
@@ -91,7 +91,7 @@ export const useGameStore = create<GameState>((set, get) => ({
     };
   }),
 
-  depositToBank: (amount, days) => {
+  depositToBank: (amount: number, days: 7 | 30 | 90) => {
     const profitRates = { 7: 0.05, 30: 0.45, 90: 3.11 };
     const profit = amount * profitRates[days];
     
